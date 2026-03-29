@@ -1,0 +1,56 @@
+/* src/styles/global.css */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg-main: #060a14;
+  --bg-card: #0d1424;
+  --bg-card-hover: #111d35;
+  --border-color: #1a2744;
+  --border-glow: #1e3a6e;
+  --input-bg: #0a1020;
+  --text-primary: #e8f0ff;
+  --text-secondary: #5a7299;
+  --text-muted: #2d4470;
+  --accent: #00e5a0;
+  --accent-dim: #00b87d;
+  --accent-glow: rgba(0, 229, 160, 0.15);
+  --accent-subtle: rgba(0, 229, 160, 0.06);
+  --error: #ff4d6a;
+  --error-dim: #cc2d47;
+  --warning: #ffb627;
+  --blue-accent: #4d9fff;
+  --card-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --glow-shadow: 0 0 30px rgba(0, 229, 160, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font-family: 'Space Grotesk', sans-serif;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0, 229, 160, 0.05) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(77, 159, 255, 0.04) 0%, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-main); }
+::-webkit-scrollbar-thumb { background: var(--border-glow); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-dim); }
+
+/* Monospace for numbers */
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+}

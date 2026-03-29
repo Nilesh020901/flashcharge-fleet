@@ -1,0 +1,187 @@
+/* src/components/Dashboard.module.css */
+
+.container {
+  background: var(--bg-main);
+  min-height: 100vh;
+  padding: 2rem 2.5rem;
+  color: var(--text-primary);
+  max-width: 1400px;
+  margin: 0 auto;
+  animation: fadeIn 0.4s ease both;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  position: relative;
+}
+
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 80px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.title {
+  color: var(--text-primary);
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.title span {
+  color: var(--accent);
+}
+
+.logout {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 8px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.logout:hover {
+  border-color: var(--error);
+  color: var(--error);
+  background: rgba(255, 77, 106, 0.06);
+}
+
+/* Banner base */
+.banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.banner strong {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem;
+}
+
+/* banner variants */
+.bannerSafe {
+  background: rgba(0, 229, 160, 0.05);
+  border: 1px solid rgba(0, 229, 160, 0.2);
+  color: #6ee7b7;
+}
+
+.bannerAlert {
+  background: rgba(255, 77, 106, 0.06);
+  border: 1px solid rgba(255, 77, 106, 0.25);
+  color: #fca5a5;
+  animation: alertPulse 2s ease-in-out infinite;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.actionArea {
+  text-align: center;
+  padding: 1.5rem 0 2rem;
+  border-top: 1px solid var(--border-color);
+}
+
+/* Button base */
+.optimizeBtn {
+  border: none;
+  padding: 14px 40px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: 0.05em;
+  color: #060a14;
+  transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.optimizeBtn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* button variants */
+.btnActive {
+  background: linear-gradient(135deg, #00e5a0, #00b87d);
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0, 229, 160, 0.3);
+}
+
+.btnActive:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 229, 160, 0.45);
+}
+
+.btnActive:active {
+  transform: translateY(0);
+}
+
+.btnLoading {
+  background: #065f46;
+  cursor: not-allowed;
+  opacity: 0.75;
+  color: #6ee7b7;
+}
+
+.actionLog {
+  color: var(--accent);
+  margin-top: 1.25rem;
+  font-size: 0.82rem;
+  font-family: 'JetBrains Mono', monospace;
+  background: var(--accent-subtle);
+  border: 1px solid rgba(0, 229, 160, 0.12);
+  border-radius: 8px;
+  padding: 10px 16px;
+  display: inline-block;
+  max-width: 600px;
+  line-height: 1.5;
+  animation: slideUp 0.3s ease both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes alertPulse {
+  0%, 100% { border-color: rgba(255, 77, 106, 0.25); }
+  50%       { border-color: rgba(255, 77, 106, 0.5); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
